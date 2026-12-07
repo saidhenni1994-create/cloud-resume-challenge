@@ -1,51 +1,38 @@
-# cloud-resume-challenge
-Serverless resume website using S3, CloudFront, DynamoDB, API Gateway, Lambda, and CI/CD (WIP).
-# 🧾 Cloud Resume Challenge (Work in Progress)
+# Cloud Resume Challenge
 
-##  Overview
-This repository contains my implementation of the Cloud Resume Challenge as referenced in my resume.  
-The objective is to build a fully serverless, AWS-powered resume website following the official challenge steps.
+Responsive recruiter portfolio and a serverless page-view counter. GitHub Pages hosts the static portfolio. The counter is exercised locally against Moto. The AWS SAM template describes a reference architecture and has never been deployed.
 
-This version is still in progress and updated gradually.
+## Architecture
 
----
+```mermaid
+flowchart LR
+  Reader --> Pages[GitHub Pages portfolio]
+  LocalBrowser[Local demo client] --> Adapter[Local HTTP adapter]
+  Adapter --> Function[Lambda handler]
+  Function --> Moto[Local Moto DynamoDB]
+  subgraph AWS reference
+    CDN[CloudFront] --> S3[Private S3 bucket]
+    Gateway[API Gateway POST /views] --> Lambda[Lambda]
+    Lambda --> DDB[DynamoDB atomic ADD]
+  end
+```
 
-##  Architecture (Planned)
-The final solution will include:
+## Run locally
 
-- 🌐 **S3** — Static website hosting  
-- 🚀 **CloudFront** — Global CDN with HTTPS  
-- 🗄️ **DynamoDB** — Visitor counter database  
-- 🔌 **API Gateway** — Backend endpoint  
-- ⚙️ **AWS Lambda** — Database integration logic  
-- 🔒 **AWS Certificate Manager** — HTTPS certificate  
-- 🔄 **GitHub Actions** — CI/CD pipeline  
-- 🧱 **Terraform** — Infrastructure as Code (coming soon)
+Use Python 3.12.
 
----
+```sh
+python -m venv .venv
+. .venv/bin/activate
+pip install -r requirements-test.txt
+AWS_DEFAULT_REGION=us-east-1 AWS_EC2_METADATA_DISABLED=true python -m unittest discover -s tests -v
+python local_demo.py
+```
 
-## 🔄 Current Progress
-- 🧱 Repository and structure created  
-- 🖥️ Frontend scaffolding (HTML/CSS) in progress  
-- 🧮 DynamoDB table design prepared  
-- ⚙️ Lambda visitor counter function (WIP)  
-- 🌐 CloudFront distribution planned  
-- 🔧 CI/CD automation pending  
+Open http://127.0.0.1:3000/. From another terminal, run `curl -X POST http://127.0.0.1:3000/views` twice to see the counter increase. The demo resets on restart. GitHub Actions runs the tests on pushes and pull requests.
 
----
+## Security and troubleshooting
 
-## 🧠 Skills Demonstrated
-- Serverless application design  
-- API Gateway + Lambda integration  
-- DynamoDB data modeling  
-- S3 static hosting  
-- CloudFront performance optimization  
-- CI/CD workflow planning  
-- Infrastructure as Code (upcoming)  
+The reference IAM role can update only the counter table. CloudFront uses origin access control with a private S3 bucket. The API has route throttling and does not expose exceptions to visitors. The count represents requests made to the endpoint. Retries and automated calls can increase it.
 
----
-
-## 📅 Status
-🚧 Work in progress — updated weekly.
-
-More updates coming soon.
+If the counter returns 503, check the application log, table name, AWS region, and IAM action in the reference design. If the page has no styling, verify that the relative CSS URL resolves from the GitHub Pages project path.
