@@ -29,7 +29,7 @@ AWS_DEFAULT_REGION=us-east-1 AWS_EC2_METADATA_DISABLED=true python -m unittest d
 python local_demo.py
 ```
 
-Open http://127.0.0.1:3000/. From another terminal, run `curl -X POST http://127.0.0.1:3000/views` twice to see the counter increase. The demo resets on restart. GitHub Actions runs the tests on pushes and pull requests.
+Open http://127.0.0.1:3000/ for the portfolio or http://127.0.0.1:3000/counter-demo for the interactive counter. From another terminal, run `curl -X POST http://127.0.0.1:3000/views` twice to see the counter increase. The demo resets on restart. GitHub Actions runs the tests on pushes and pull requests.
 
 ## Security and troubleshooting
 

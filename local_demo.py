@@ -11,6 +11,40 @@ from backend.counter import handler
 
 
 class DemoHandler(SimpleHTTPRequestHandler):
+    def do_GET(self):
+        if self.path != "/counter-demo":
+            return super().do_GET()
+        page = """<!doctype html><html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Local page-view counter</title><link rel="stylesheet" href="style.css">
+<main class="wrap"><p><a href="/">Back to portfolio</a></p>
+<h1>Page-view counter</h1><p>Local demo backed by Moto DynamoDB. Each request adds one view.</p>
+<button class="button" type="button">Record a view</button>
+<p role="status" aria-live="polite">Recording first view…</p></main>
+<script>
+  const status = document.querySelector('[role="status"]');
+  const button = document.querySelector('button');
+  async function recordView() {
+    button.disabled = true;
+    try {
+      const response = await fetch('/views', {method: 'POST'});
+      if (!response.ok) throw new Error('Counter unavailable');
+      const data = await response.json();
+      status.textContent = 'Recorded views: ' + data.views;
+    } catch {
+      status.textContent = 'The local counter is unavailable. Try again.';
+    } finally {
+      button.disabled = false;
+    }
+  }
+  button.addEventListener('click', recordView);
+  recordView();
+</script></html>"""
+        self.send_response(200)
+        self.send_header("Content-Type", "text/html; charset=utf-8")
+        self.end_headers()
+        self.wfile.write(page.encode())
+
     def do_POST(self):
         if self.path != "/views":
             self.send_error(404)
