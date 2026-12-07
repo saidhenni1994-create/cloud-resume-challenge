@@ -1,6 +1,6 @@
 # Cloud Resume Challenge
 
-Responsive recruiter portfolio and a serverless page-view counter. GitHub Pages hosts the static portfolio. The counter is exercised locally against Moto. The AWS SAM template describes a reference architecture and has never been deployed.
+Responsive recruiter portfolio and a serverless page-view counter. The static portfolio can be hosted on GitHub Pages. The counter is exercised locally against Moto. The AWS SAM template describes a reference architecture and has never been deployed.
 
 ## Architecture
 
