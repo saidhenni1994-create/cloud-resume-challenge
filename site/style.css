@@ -37,3 +37,5 @@ footer{border-bottom:0;border-top:1px solid var(--border)}
 .career-list article p:last-child{margin-bottom:0}
 .education{padding-top:0;padding-bottom:4rem}
 .education ul{padding-left:1.25rem;color:var(--muted);margin-bottom:0}
+
+article img{display:block;width:100%;height:auto;border:1px solid var(--border);border-radius:.4rem;margin-top:1rem}
