@@ -39,3 +39,5 @@ footer{border-bottom:0;border-top:1px solid var(--border)}
 .education ul{padding-left:1.25rem;color:var(--muted);margin-bottom:0}
 
 article img{display:block;width:100%;height:auto;border:1px solid var(--border);border-radius:.4rem;margin-top:1rem}
+
+.projects article img{aspect-ratio:16/10;object-fit:cover;object-position:top}
