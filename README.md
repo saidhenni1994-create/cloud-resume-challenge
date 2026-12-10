@@ -1,6 +1,6 @@
 # Cloud Resume Challenge
 
-Responsive recruiter portfolio and a serverless page-view counter. The static portfolio is publicly hosted on ChatGPT Sites. [Open the live portfolio](https://said-henni-cloud.said-henni1994.chatgpt.site). The counter is exercised locally against Moto. The AWS SAM template describes a reference architecture and has never been deployed.
+Responsive recruiter portfolio and a serverless page-view counter. The static portfolio is publicly hosted on GitHub Pages. [Open the live portfolio](https://saidhenni1994-create.github.io/cloud-resume-challenge/). The counter is exercised locally against Moto. The AWS SAM template describes a reference architecture and has never been deployed.
 
 ## Architecture
 
@@ -39,4 +39,4 @@ If the counter returns 503, check the application log, table name, AWS region, a
 
 ## Publishing
 
-The live site serves the files in `site/`. The Pages workflow publishes these files after GitHub Pages is enabled with GitHub Actions as its source. It runs automatically on changes to the site or publishing workflow on `main` and supports a manual first run. Both paths serve static files and require no AWS account.
+The live site serves the files in `site/`. GitHub Pages uses GitHub Actions to publish the static files in `site/`. It runs automatically on changes to the site or publishing workflow on `main` and supports a manual first run. No AWS account is required.
