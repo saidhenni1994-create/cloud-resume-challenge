@@ -1,5 +1,10 @@
 name: Publish portfolio
 on:
+  push:
+    branches: [main]
+    paths:
+      - 'site/**'
+      - '.github/workflows/pages.yml'
   workflow_dispatch:
 permissions:
   contents: read
@@ -8,6 +13,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   verify:
+    if: github.event_name == 'workflow_dispatch' || github.event.repository.has_pages
     runs-on: ubuntu-latest
     env:
       AWS_DEFAULT_REGION: us-east-1

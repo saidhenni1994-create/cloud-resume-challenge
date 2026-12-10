@@ -39,4 +39,4 @@ If the counter returns 503, check the application log, table name, AWS region, a
 
 ## Publishing
 
-The live site serves the files in `site/`. The manual GitHub Actions workflow can also publish these files after GitHub Pages is enabled with GitHub Actions as its source. Both paths serve static files and require no AWS account.
+The live site serves the files in `site/`. The Pages workflow publishes these files after GitHub Pages is enabled with GitHub Actions as its source. It runs automatically on changes to the site or publishing workflow on `main` and supports a manual first run. Both paths serve static files and require no AWS account.
